@@ -73,6 +73,16 @@ app.patch("/projekte/:id", (req, res) => {
     res.json(projekt);
 });
 
+app.delete("/projekte/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    const pos = projekte.findIndex(p => p.id === id);
+    if(pos === -1){
+        return res.status(404).json({error: "Projekt nicht gefunden!"});
+    }
+    projekte.splice(pos, 1);
+    return res.status(204).send();
+});
+
 // Start the server
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
