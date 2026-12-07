@@ -46,6 +46,20 @@ app.post("/projekte", (req, res) => {
     res.status(201).json(newProjekt);
 });
 
+app.put("/projekte/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    const { projektName, entwickler, stunden } = req.body;
+    if(!projektName || !entwickler || !stunden) {
+        return res.status(400).json({error: "Alle Felder müssen ausgefüllt sein!"});
+    }
+    const pos = projekte.findIndex(p => p.id === id);
+    if(pos === -1){
+        return res.status(404).json({error: "Projekt nicht gefunden!"});
+    }
+    projekte[pos] = { id, projektName, entwickler, stunden };
+    res.json(projekte[pos]);
+});
+
 // Start the server
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
