@@ -1,6 +1,7 @@
 // server.js
 const express = require("express");
 const app = express();
+app.use(express.json());
 const port = process.env.PORT || 3000;
 
 const projekte = [
@@ -32,6 +33,17 @@ app.get("/projekte/:id", (req, res) => {
 
 app.get("/projekte", (req, res) => {
     res.json(projekte);
+});
+
+app.post("/projekte", (req, res) => {
+    const { projektName, entwickler, stunden } = req.body;
+    if(!projektName || !entwickler || !stunden) {
+        return res.status(400).json({error: "Alle Felder müssen ausgefüllt sein!"});
+    }
+    const newId = projekte.length ? projekte[projekte.length - 1].id + 1 : 1;
+    const newProjekt = { id: newId, projektName, entwickler, stunden };
+    projekte.push(newProjekt);
+    res.status(201).json(newProjekt);
 });
 
 // Start the server

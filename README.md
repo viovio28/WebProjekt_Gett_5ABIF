@@ -2,3 +2,5 @@
 
 GET projekte und GET:id implementiert.
 Mit Azure deployed. 
+
+POST Route hinzugefügt.
