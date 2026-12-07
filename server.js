@@ -1,10 +1,30 @@
-const http = require('http');
+// server.js
+const express = require("express");
+const app = express();
+const port = process.env.PORT || 3000;
 
-const server = http.createServer((req, res) => {
-    res.writeHead(200, {'Content-Type': 'text/plain'});
-    res.end('Hello World\n');
+const projekte = [
+  { id: 1, projektName: "Onlineshop", entwickler: "Anna", stunden: 20 },
+  { id: 2, projektName: "Schulwebsite", entwickler: "Thomas", stunden: 40 },
+  { id: 3, projektName: "Portfolio", entwickler: "Julia", stunden: 60 },
+  { id: 4, projektName: "Blog", entwickler: "Markus", stunden: 30 },
+  { id: 5, projektName: "Buchungsportal", entwickler: "Michael", stunden: 50 },
+  { id: 6, projektName: "Firmenwebsite", entwickler: "Sarah", stunden: 80 },
+  { id: 7, projektName: "Dashboard", entwickler: "David", stunden: 10 },
+  { id: 8, projektName: "Forum", entwickler: "Lena", stunden: 45 },
+  { id: 9, projektName: "Intranet", entwickler: "Paul", stunden: 25 },
+  { id: 10, projektName: "Veranstaltungsseite", entwickler: "Laura", stunden: 35 },
+];
+
+app.get("/",(req, res) => {
+    res.send("Hello, Violetta Gett!"); 
 });
 
-server.listen(3000, () => {
-    console.log("Server is running at http://localhost:3000");
+app.get("/projekte", (req, res) => {
+    res.json(projekte);
+});
+
+// Start the server
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
 });
