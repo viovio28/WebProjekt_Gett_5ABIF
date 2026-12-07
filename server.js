@@ -20,6 +20,16 @@ app.get("/",(req, res) => {
     res.send("Hello, Violetta Gett!"); 
 });
 
+app.get("/projekte/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    const projekt = projekte.find(p => p.id === id);
+
+    if(!projekt){
+        return res.status(404).json({error: "Projekt nicht gefunden!"});
+    }
+    res.json(projekt);
+});
+
 app.get("/projekte", (req, res) => {
     res.json(projekte);
 });
