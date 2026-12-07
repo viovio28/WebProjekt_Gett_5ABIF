@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/8254fa99-dbba-449d-8f4e-77038189a5e6/resourceGroups/gett/providers/Microsoft.Web/sites/webprojekt5abif",
+    "appService.deploySubpath": "."
+}
