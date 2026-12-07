@@ -60,6 +60,19 @@ app.put("/projekte/:id", (req, res) => {
     res.json(projekte[pos]);
 });
 
+app.patch("/projekte/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+    const { projektName, entwickler, stunden } = req.body;
+    const projekt = projekte.find(p => p.id === id);
+    if(!projekt){
+        return res.status(404).json({error: "Projekt nicht gefunden!"});
+    }
+    if(projektName !== undefined) projekt.projektName = projektName;
+    if(entwickler !== undefined) projekt.entwickler = entwickler;
+    if(stunden !== undefined) projekt.stunden = stunden;
+    res.json(projekt);
+});
+
 // Start the server
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);

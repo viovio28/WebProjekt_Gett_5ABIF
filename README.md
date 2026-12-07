@@ -5,3 +5,4 @@ Mit Azure deployed.
 
 POST Route hinzugefügt.
 PUT Route hinzugefügt.
+PATCH hinzugefügt.
